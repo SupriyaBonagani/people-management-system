@@ -1,0 +1,32 @@
+<h2>People List</h2>
+
+<h3>Add Person</h3>
+<input [(ngModel)]="newPerson.name" placeholder="Name"><br>
+<input [(ngModel)]="newPerson.age" placeholder="Age"><br>
+<input [(ngModel)]="newPerson.gender" placeholder="Gender"><br>
+<input [(ngModel)]="newPerson.mobile" placeholder="Mobile"><br>
+
+<button (click)="addPerson()">Add</button>
+
+<hr>
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Mobile</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let p of people">
+    <td>{{p.name}}</td>
+    <td>{{p.age}}</td>
+    <td>{{p.gender}}</td>
+    <td>{{p.mobile}}</td>
+    <td>
+      <button [routerLink]="['/edit', p._id]">Edit</button>
+      <button (click)="delete(p._id)">Delete</button>
+    </td>
+  </tr>
+</table>
